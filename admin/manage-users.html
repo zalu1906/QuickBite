@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users – QuickBite Admin</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Demo Switcher Announcement Bar -->
+  <div class="demo-top-bar d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark"><i class="bi bi-shield-lock-fill me-1"></i> Admin Panel</span>
+      <span class="d-none d-md-inline">Campus Diners, Students & Faculty Directory:</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button onclick="demoLoginAs('user')" class="badge bg-primary border-0 badge-link py-1 px-2">
+        <i class="bi bi-person-fill me-1"></i> User Panel
+      </button>
+      <button onclick="demoLoginAs('staff')" class="badge bg-success border-0 badge-link py-1 px-2">
+        <i class="bi bi-cup-hot-fill me-1"></i> Staff Panel
+      </button>
+      <button onclick="logoutUser()" class="badge bg-danger border-0 badge-link py-1 px-2">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop"></div>
+
+    <!-- Admin Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="qb-brand-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <div>
+          <h5>Quick<span style="color:var(--qb-primary);">Bite</span></h5>
+          <span class="badge bg-warning text-dark">Admin Console</span>
+        </div>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="sidebar-nav-title">Management</div>
+        <a href="dashboard.html" class="sidebar-link">
+          <div class="link-content">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+          </div>
+        </a>
+        <a href="manage-food.html" class="sidebar-link">
+          <div class="link-content">
+            <i class="bi bi-egg-fried"></i>
+            <span>Manage Food</span>
+          </div>
+        </a>
+        <a href="manage-categories.html" class="sidebar-link">
+          <div class="link-content">
+            <i class="bi bi-tags-fill"></i>
+            <span>Categories</span>
+          </div>
+        </a>
+        <a href="manage-orders.html" class="sidebar-link">
+          <div class="link-content">
+            <i class="bi bi-receipt-cutoff"></i>
+            <span>Manage Orders</span>
+          </div>
+        </a>
+
+        <div class="sidebar-nav-title">Administration</div>
+        <a href="manage-users.html" class="sidebar-link active">
+          <div class="link-content">
+            <i class="bi bi-people-fill"></i>
+            <span>Users & Diners</span>
+          </div>
+        </a>
+        <a href="sales-reports.html" class="sidebar-link">
+          <div class="link-content">
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Sales Reports</span>
+          </div>
+        </a>
+
+        <div class="sidebar-nav-title">Quick Portals</div>
+        <a href="../user/dashboard.html" class="sidebar-link">
+          <div class="link-content">
+            <i class="bi bi-person-circle"></i>
+            <span>User View</span>
+          </div>
+        </a>
+        <a href="../staff/dashboard.html" class="sidebar-link">
+          <div class="link-content">
+            <i class="bi bi-cup-hot"></i>
+            <span>Kitchen View</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-2">
+            <div class="bg-warning text-dark rounded-circle p-2 fw-bold" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+              A
+            </div>
+            <div class="small">
+              <div class="fw-bold text-white">Manager Vikram</div>
+              <div class="text-white-50" style="font-size: 0.72rem;">Canteen Admin</div>
+            </div>
+          </div>
+          <button class="btn btn-sm text-danger p-0" onclick="logoutUser()" title="Logout">
+            <i class="bi bi-box-arrow-right fs-5"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-light d-lg-none border" id="sidebarToggleBtn">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <h5 class="mb-0 fw-bold text-dark">Diners & User Directory</h5>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-light text-dark border p-2" id="userCountBadge">0 Registered Users</span>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="p-4">
+        <!-- Search and Filter Bar -->
+        <div class="card border-0 shadow-sm p-3 mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-md-6">
+              <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                <input type="text" id="userSearchInput" class="form-control border-start-0" placeholder="Search by diner name, email, or student ID..." oninput="renderUsersTable()">
+              </div>
+            </div>
+            <div class="col-md-3">
+              <select class="form-select" id="userStatusFilter" onchange="renderUsersTable()">
+                <option value="All">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="card border-0 shadow-sm overflow-hidden">
+          <div class="table-responsive">
+            <table class="table align-middle table-hover mb-0">
+              <thead class="table-light small">
+                <tr>
+                  <th>User / Student</th>
+                  <th>College & Student ID</th>
+                  <th>Contact Details</th>
+                  <th>Orders Count</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="userTableBody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- View User Profile Modal -->
+  <div class="modal fade" id="userViewModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">User Information</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="userViewModalBody">
+          <!-- Injected via JS -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Script -->
+  <script src="../assets/js/script.js"></script>
+  <script>
+    let userModalInstance = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      userModalInstance = new bootstrap.Modal(document.getElementById("userViewModal"));
+      renderUsersTable();
+    });
+
+    function renderUsersTable() {
+      const users = getUsers();
+      const search = document.getElementById("userSearchInput").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("userStatusFilter").value;
+      const tbody = document.getElementById("userTableBody");
+
+      const filtered = users.filter(u => {
+        const matchSearch = u.name.toLowerCase().includes(search) ||
+                            u.email.toLowerCase().includes(search) ||
+                            (u.studentId || "").toLowerCase().includes(search);
+        const matchStatus = statusFilter === "All" || u.status === statusFilter;
+        return matchSearch && matchStatus;
+      });
+
+      document.getElementById("userCountBadge").textContent = `${filtered.length} Registered Users`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No users found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(u => `
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px;">
+                ${u.name.charAt(0)}
+              </div>
+              <div>
+                <strong class="text-dark">${u.name}</strong>
+                <small class="text-muted d-block">${u.email}</small>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="small fw-semibold text-dark">${u.college || 'Campus'}</div>
+            <small class="text-muted">ID: ${u.studentId || 'N/A'}</small>
+          </td>
+          <td><small class="text-muted">${u.phone}</small></td>
+          <td><span class="badge bg-light text-dark border">${u.ordersCount || 0} Orders</span></td>
+          <td>
+            <button class="btn btn-sm ${u.status === 'Active' ? 'btn-outline-success' : 'btn-outline-secondary'} py-0 px-2 rounded-pill" onclick="handleToggleUserStatus('${u.id}')">
+              ${u.status}
+            </button>
+          </td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-primary" onclick="viewUserDetails('${u.id}')">
+              <i class="bi bi-eye"></i> Details
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function handleToggleUserStatus(userId) {
+      toggleUserStatus(userId);
+      renderUsersTable();
+    }
+
+    function viewUserDetails(userId) {
+      const users = getUsers();
+      const user = users.find(u => u.id === userId);
+      if (!user) return;
+
+      document.getElementById("userViewModalBody").innerHTML = `
+        <div class="text-center mb-3">
+          <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2 fw-bold fs-3" style="width: 60px; height: 60px;">
+            ${user.name.charAt(0)}
+          </div>
+          <h5 class="fw-bold mb-0">${user.name}</h5>
+          <span class="badge ${user.status === 'Active' ? 'bg-success' : 'bg-secondary'}">${user.status}</span>
+        </div>
+
+        <div class="p-3 bg-light rounded-3 small">
+          <div class="d-flex justify-content-between py-1 border-bottom">
+            <span class="text-muted">Email:</span>
+            <span class="fw-bold">${user.email}</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom">
+            <span class="text-muted">Mobile:</span>
+            <span class="fw-bold">${user.phone}</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom">
+            <span class="text-muted">College:</span>
+            <span class="fw-bold">${user.college || 'N/A'}</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom">
+            <span class="text-muted">Student ID:</span>
+            <span class="fw-bold">${user.studentId || 'N/A'}</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom">
+            <span class="text-muted">Registered On:</span>
+            <span>${user.joined || 'Aug 2026'}</span>
+          </div>
+          <div class="d-flex justify-content-between py-1">
+            <span class="text-muted">Pre-Orders Placed:</span>
+            <span class="fw-bold text-primary">${user.ordersCount || 0}</span>
+          </div>
+        </div>
+      `;
+
+      userModalInstance.show();
+    }
+  </script>
+</body>
+</html>
