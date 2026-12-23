@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout – QuickBite Smart Canteen Pre-Ordering</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Demo Switcher Announcement Bar -->
+  <div class="demo-top-bar d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark"><i class="bi bi-clock-history me-1"></i> Pickup Scheduling</span>
+      <span class="d-none d-md-inline">Choose your exact lunch time slot and confirm pre-order:</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button onclick="demoLoginAs('admin')" class="badge bg-dark border-0 badge-link py-1 px-2">
+        <i class="bi bi-shield-lock-fill me-1"></i> Admin
+      </button>
+      <button onclick="demoLoginAs('staff')" class="badge bg-success border-0 badge-link py-1 px-2">
+        <i class="bi bi-clipboard2-check-fill me-1"></i> Staff
+      </button>
+      <button onclick="logoutUser()" class="badge bg-danger border-0 badge-link py-1 px-2">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- User Navigation Bar -->
+  <nav class="navbar navbar-expand-lg qb-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand qb-brand" href="dashboard.html">
+        <div class="qb-brand-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <span>Quick<span class="highlight">Bite</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3 order-lg-last">
+        <span class="veg-pill d-none d-sm-inline-flex">
+          <span class="veg-badge"></span> 100% Pure Veg
+        </span>
+
+        <a href="cart.html" class="cart-icon-btn" title="View Cart">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge cart-badge-count" style="display:none;">0</span>
+        </a>
+
+        <!-- Profile Dropdown -->
+        <div class="dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill py-1 px-2" type="button" data-bs-toggle="dropdown">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <span class="d-none d-md-inline fw-semibold small session-user-name">Rahul Sharma</span>
+            <i class="bi bi-chevron-down small text-muted"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+            <li class="px-3 py-2 border-bottom">
+              <div class="fw-bold session-user-name">Rahul Sharma</div>
+              <div class="small text-muted session-user-email">rahul.sharma@college.edu</div>
+            </li>
+            <li><a class="dropdown-item py-2" href="profile.html"><i class="bi bi-person text-primary me-2"></i> My Profile</a></li>
+            <li><a class="dropdown-item py-2" href="my-orders.html"><i class="bi bi-receipt text-warning me-2"></i> My Orders</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</button></li>
+          </ul>
+        </div>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#userNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="userNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Canteen Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+          <li class="nav-item"><a class="nav-link" href="my-orders.html">My Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Checkout Header -->
+  <header class="py-4 bg-white border-bottom">
+    <div class="container">
+      <h2 class="fw-bold mb-0">Pre-Order Checkout</h2>
+      <p class="text-muted small mb-0">Schedule pickup details and confirm payment at canteen counter</p>
+    </div>
+  </header>
+
+  <!-- Main Checkout Area -->
+  <main class="py-5">
+    <div class="container">
+      
+      <!-- Cart Check Warning -->
+      <div id="emptyCartWarning" class="alert alert-warning text-center py-4" style="display: none;">
+        <h5>Your cart is currently empty!</h5>
+        <p class="small mb-3">Please add delicious vegetarian dishes before checking out.</p>
+        <a href="menu.html" class="btn btn-qb-primary btn-sm">Browse Menu</a>
+      </div>
+
+      <form id="checkoutForm" novalidate onsubmit="handlePlaceOrder(event)">
+        <div class="row g-4" id="checkoutContent">
+          
+          <!-- Left Column: Customer & Scheduling Info -->
+          <div class="col-lg-7">
+            <!-- Customer Details Card -->
+            <div class="card border-0 shadow-sm p-4 mb-4">
+              <h5 class="fw-bold mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
+                <i class="bi bi-person-circle text-primary"></i> 1. Diner Information
+              </h5>
+              
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="custName" class="form-label fw-semibold small">Full Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="custName" required>
+                  <div class="invalid-feedback small">Please provide your name.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="custEmail" class="form-label fw-semibold small">College Email <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="custEmail" required>
+                  <div class="invalid-feedback small">Valid email required for token updates.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="custPhone" class="form-label fw-semibold small">Mobile Number <span class="text-danger">*</span></label>
+                  <input type="tel" class="form-control" id="custPhone" placeholder="10-digit mobile" maxlength="10" required>
+                  <div class="invalid-feedback small">10-digit mobile number required.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="custStudentId" class="form-label fw-semibold small">Student / Employee ID</label>
+                  <input type="text" class="form-control" id="custStudentId" placeholder="e.g. CS2023-042">
+                </div>
+              </div>
+            </div>
+
+            <!-- Pickup Scheduling Card -->
+            <div class="card border-0 shadow-sm p-4 mb-4">
+              <h5 class="fw-bold mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
+                <i class="bi bi-calendar2-week text-primary"></i> 2. Pickup Date & Time Slot
+              </h5>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="pickupDate" class="form-label fw-semibold small">Pickup Date <span class="text-danger">*</span></label>
+                  <select class="form-select" id="pickupDate" required>
+                    <option value="Today" selected>Today (Current Dining Session)</option>
+                    <option value="Tomorrow">Tomorrow</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="pickupSlot" class="form-label fw-semibold small">Recess / Lunch Slot <span class="text-danger">*</span></label>
+                  <select class="form-select" id="pickupSlot" required>
+                    <option value="12:15 PM - 12:30 PM">12:15 PM - 12:30 PM (Early Lunch)</option>
+                    <option value="12:30 PM - 12:45 PM">12:30 PM - 12:45 PM (Standard Break 1)</option>
+                    <option value="12:45 PM - 1:00 PM" selected>12:45 PM - 1:00 PM (Standard Break 2)</option>
+                    <option value="1:00 PM - 1:15 PM">1:00 PM - 1:15 PM (Afternoon Recess 1)</option>
+                    <option value="1:15 PM - 1:30 PM">1:15 PM - 1:30 PM (Afternoon Recess 2)</option>
+                    <option value="1:30 PM - 1:45 PM">1:30 PM - 1:45 PM (Late Lunch)</option>
+                    <option value="4:00 PM - 4:15 PM">4:00 PM - 4:15 PM (Evening Snacks)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Special Cooking Instructions -->
+              <div class="mb-2">
+                <label for="specialNotes" class="form-label fw-semibold small">Special Cooking Instructions <span class="text-muted">(Optional)</span></label>
+                <textarea class="form-control" id="specialNotes" rows="2" placeholder="e.g. Make burger extra crispy, less spicy dosa chutney, sweet lime soda..."></textarea>
+                <div class="form-text small">Our canteen chefs will review this note while preparing your tray.</div>
+              </div>
+            </div>
+
+            <!-- Payment Method Card -->
+            <div class="card border-0 shadow-sm p-4">
+              <h5 class="fw-bold mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
+                <i class="bi bi-wallet2 text-primary"></i> 3. Payment Method (Demo)
+              </h5>
+
+              <div class="border rounded-3 p-3 bg-light mb-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="paymentOption" id="payAtCounter" value="Pay at Canteen Counter" checked>
+                  <label class="form-check-label fw-bold" for="payAtCounter">
+                    Pay at Canteen Counter upon Pickup
+                  </label>
+                </div>
+                <p class="small text-muted mb-0 ms-4 mt-1">
+                  Pay via UPI (GPay/PhonePe/Paytm), College Meal Card, or Cash when collecting your hot food with your assigned token.
+                </p>
+              </div>
+
+              <div class="form-check ms-1 mt-2">
+                <input class="form-check-input" type="checkbox" id="orderTerms" required checked>
+                <label class="form-check-label small text-muted" for="orderTerms">
+                  I agree to collect the order within the selected 15-minute slot at the canteen express pickup counter.
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Order Summary & Placement -->
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 85px;">
+              <h5 class="fw-bold mb-3 pb-2 border-bottom">Items in Order</h5>
+
+              <!-- Items Mini List -->
+              <div id="checkoutItemsList" class="d-flex flex-column gap-2 mb-3 max-height-list" style="max-height: 250px; overflow-y: auto;">
+                <!-- Injected via JS -->
+              </div>
+
+              <div class="border-top pt-3">
+                <div class="d-flex justify-content-between mb-2 small">
+                  <span class="text-muted">Subtotal:</span>
+                  <span class="fw-semibold">₹<span id="coSubtotal">0.00</span></span>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2 small">
+                  <span class="text-muted">Canteen GST (5%):</span>
+                  <span class="fw-semibold">₹<span id="coTax">0.00</span></span>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3 small">
+                  <span class="text-muted">Pickup Packaging:</span>
+                  <span class="text-success fw-bold">FREE</span>
+                </div>
+
+                <div class="pt-2 border-top d-flex justify-content-between align-items-baseline mb-4">
+                  <span class="fw-bold fs-5 text-dark">Total Payable:</span>
+                  <span class="text-primary fw-800 fs-3">₹<span id="coTotal">0.00</span></span>
+                </div>
+
+                <button type="submit" class="btn btn-qb-primary btn-lg w-100 py-3 fw-bold">
+                  <i class="bi bi-bag-check-fill me-1"></i> Place Pre-Order Now
+                </button>
+
+                <div class="text-center mt-3">
+                  <small class="text-muted">
+                    <i class="bi bi-shield-check text-success me-1"></i> 100% Pure Vegetarian Fresh Food Guaranteed
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- User Footer -->
+  <footer class="qb-footer">
+    <div class="container text-center">
+      <div class="d-flex justify-content-center align-items-center gap-2 mb-3">
+        <span class="veg-badge"></span>
+        <span class="text-white fw-bold">QuickBite 100% Pure Vegetarian Smart Canteen</span>
+      </div>
+      <p class="small text-muted mb-2">Frontend Demo Experience – Orders & Cart stored in browser LocalStorage</p>
+      <div class="d-flex justify-content-center gap-3 small">
+        <a href="dashboard.html">Dashboard</a>
+        <span class="text-muted">•</span>
+        <a href="menu.html">Menu</a>
+        <span class="text-muted">•</span>
+        <a href="cart.html">Cart</a>
+        <span class="text-muted">•</span>
+        <a href="my-orders.html">My Orders</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Script -->
+  <script src="../assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cart = getCart();
+      const warning = document.getElementById("emptyCartWarning");
+      const content = document.getElementById("checkoutContent");
+
+      if (cart.length === 0) {
+        warning.style.display = "block";
+        content.style.display = "none";
+        return;
+      }
+
+      // Pre-populate with current session data
+      const session = getSession();
+      if (session) {
+        if (session.name) document.getElementById("custName").value = session.name;
+        if (session.email) document.getElementById("custEmail").value = session.email;
+        if (session.phone) document.getElementById("custPhone").value = (session.phone || "").replace("+91 ", "");
+        if (session.studentId) document.getElementById("custStudentId").value = session.studentId;
+      }
+
+      // Render items mini summary
+      const itemsList = document.getElementById("checkoutItemsList");
+      itemsList.innerHTML = cart.map(item => `
+        <div class="d-flex align-items-center justify-content-between py-1 small border-bottom">
+          <div class="d-flex align-items-center gap-2 text-truncate me-2">
+            <span class="veg-badge" style="width:14px; height:14px;"></span>
+            <span class="text-truncate fw-semibold">${item.name}</span>
+            <span class="text-muted">× ${item.quantity}</span>
+          </div>
+          <span class="fw-bold">₹${item.price * item.quantity}</span>
+        </div>
+      `).join("");
+
+      const subtotal = getCartTotal();
+      const tax = Math.round(subtotal * 0.05 * 100) / 100;
+      const total = subtotal + tax;
+
+      document.getElementById("coSubtotal").textContent = subtotal.toFixed(2);
+      document.getElementById("coTax").textContent = tax.toFixed(2);
+      document.getElementById("coTotal").textContent = total.toFixed(2);
+    });
+
+    function handlePlaceOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const email = document.getElementById("custEmail").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const pickupDate = document.getElementById("pickupDate").value;
+      const pickupSlot = document.getElementById("pickupSlot").value;
+      const specialNotes = document.getElementById("specialNotes").value.trim();
+
+      let valid = true;
+
+      if (!name) {
+        document.getElementById("custName").classList.add("is-invalid");
+        valid = false;
+      } else {
+        document.getElementById("custName").classList.remove("is-invalid");
+      }
+
+      if (!email || !email.includes("@")) {
+        document.getElementById("custEmail").classList.add("is-invalid");
+        valid = false;
+      } else {
+        document.getElementById("custEmail").classList.remove("is-invalid");
+      }
+
+      if (!phone || phone.length < 10) {
+        document.getElementById("custPhone").classList.add("is-invalid");
+        valid = false;
+      } else {
+        document.getElementById("custPhone").classList.remove("is-invalid");
+      }
+
+      if (valid) {
+        const order = createOrder({
+          customerName: name,
+          customerEmail: email,
+          customerPhone: `+91 ${phone}`,
+          pickupDate: pickupDate,
+          pickupSlot: pickupSlot,
+          specialNotes: specialNotes,
+          paymentMethod: "Pay at Canteen Counter"
+        });
+
+        if (order) {
+          showToast(`Order ${order.orderId} placed successfully!`, "success");
+          setTimeout(() => {
+            window.location.href = `order-confirmation.html?orderId=${order.orderId}`;
+          }, 600);
+        }
+      }
+    }
+  </script>
+</body>
+</html>

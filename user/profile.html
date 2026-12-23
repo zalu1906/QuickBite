@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile – QuickBite Smart Canteen Pre-Ordering</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Demo Switcher Announcement Bar -->
+  <div class="demo-top-bar d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark"><i class="bi bi-person-badge me-1"></i> User Profile</span>
+      <span class="d-none d-md-inline">Manage dining preferences, college IDs, and personal credentials:</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button onclick="demoLoginAs('admin')" class="badge bg-dark border-0 badge-link py-1 px-2">
+        <i class="bi bi-shield-lock-fill me-1"></i> Admin
+      </button>
+      <button onclick="demoLoginAs('staff')" class="badge bg-success border-0 badge-link py-1 px-2">
+        <i class="bi bi-clipboard2-check-fill me-1"></i> Staff
+      </button>
+      <button onclick="logoutUser()" class="badge bg-danger border-0 badge-link py-1 px-2">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- User Navigation Bar -->
+  <nav class="navbar navbar-expand-lg qb-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand qb-brand" href="dashboard.html">
+        <div class="qb-brand-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <span>Quick<span class="highlight">Bite</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3 order-lg-last">
+        <span class="veg-pill d-none d-sm-inline-flex">
+          <span class="veg-badge"></span> 100% Pure Veg
+        </span>
+
+        <a href="cart.html" class="cart-icon-btn" title="View Cart">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge cart-badge-count" style="display:none;">0</span>
+        </a>
+
+        <!-- Profile Dropdown -->
+        <div class="dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill py-1 px-2" type="button" data-bs-toggle="dropdown">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <span class="d-none d-md-inline fw-semibold small session-user-name">Rahul Sharma</span>
+            <i class="bi bi-chevron-down small text-muted"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+            <li><a class="dropdown-item py-2 active" href="profile.html"><i class="bi bi-person text-primary me-2"></i> My Profile</a></li>
+            <li><a class="dropdown-item py-2" href="my-orders.html"><i class="bi bi-receipt text-warning me-2"></i> My Orders</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</button></li>
+          </ul>
+        </div>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#userNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="userNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Canteen Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+          <li class="nav-item"><a class="nav-link" href="my-orders.html">My Orders</a></li>
+          <li class="nav-item"><a class="nav-link active" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Content -->
+  <main class="py-5">
+    <div class="container" style="max-width: 900px;">
+      
+      <div class="row g-4">
+        <!-- Profile Summary Sidebar -->
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm p-4 text-center">
+            <div class="mx-auto mb-3 position-relative" style="width: 96px; height: 96px;">
+              <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow" style="width: 100%; height: 100%; font-size: 2.8rem;">
+                <i class="bi bi-person-fill"></i>
+              </div>
+              <span class="position-absolute bottom-0 end-0 bg-success border border-white rounded-circle p-2" title="Active Account"></span>
+            </div>
+
+            <h5 class="fw-bold mb-1 session-user-name">Rahul Sharma</h5>
+            <p class="small text-muted mb-2 session-user-email">rahul.sharma@college.edu</p>
+
+            <div class="veg-pill mx-auto mb-3">
+              <span class="veg-badge"></span> Pure Veg Diner
+            </div>
+
+            <div class="border-top pt-3 text-start small">
+              <div class="d-flex justify-content-between py-1">
+                <span class="text-muted">Role:</span>
+                <span class="fw-bold text-primary">Student</span>
+              </div>
+              <div class="d-flex justify-content-between py-1">
+                <span class="text-muted">Total Orders:</span>
+                <span class="fw-bold" id="profTotalOrders">8 Orders</span>
+              </div>
+              <div class="d-flex justify-content-between py-1">
+                <span class="text-muted">Status:</span>
+                <span class="badge bg-success-subtle text-success">Verified</span>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top">
+              <button onclick="logoutUser()" class="btn btn-outline-danger w-100 btn-sm">
+                <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forms: Edit Profile & Password -->
+        <div class="col-md-8">
+          <!-- Edit Personal Info Card -->
+          <div class="card border-0 shadow-sm p-4 mb-4">
+            <h5 class="fw-bold mb-3 pb-2 border-bottom">Personal & Academic Details</h5>
+
+            <form id="profileEditForm" onsubmit="handleProfileUpdate(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="profName" class="form-label fw-semibold small">Full Name</label>
+                  <input type="text" class="form-control" id="profName" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="profEmail" class="form-label fw-semibold small">Email Address</label>
+                  <input type="email" class="form-control" id="profEmail" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="profPhone" class="form-label fw-semibold small">Mobile Number</label>
+                  <input type="tel" class="form-control" id="profPhone" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="profStudentId" class="form-label fw-semibold small">Student / Staff ID</label>
+                  <input type="text" class="form-control" id="profStudentId">
+                </div>
+
+                <div class="col-12">
+                  <label for="profCollege" class="form-label fw-semibold small">College / Institute</label>
+                  <input type="text" class="form-control" id="profCollege" required>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-2">
+                <button type="submit" class="btn btn-qb-primary">
+                  <i class="bi bi-check2-circle me-1"></i> Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Change Password Card -->
+          <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-3 pb-2 border-bottom">Change Password (Demo)</h5>
+
+            <form id="passwordForm" onsubmit="handlePasswordChange(event)">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="oldPassword" class="form-label fw-semibold small">Current Password</label>
+                  <input type="password" class="form-control" id="oldPassword" placeholder="••••••••" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="newPassword" class="form-label fw-semibold small">New Password</label>
+                  <input type="password" class="form-control" id="newPassword" placeholder="Min 6 chars" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="confirmNewPassword" class="form-label fw-semibold small">Confirm New Password</label>
+                  <input type="password" class="form-control" id="confirmNewPassword" placeholder="••••••••" required>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-2">
+                <button type="submit" class="btn btn-outline-dark">
+                  <i class="bi bi-key-fill me-1"></i> Update Password
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- User Footer -->
+  <footer class="qb-footer">
+    <div class="container text-center">
+      <div class="d-flex justify-content-center align-items-center gap-2 mb-3">
+        <span class="veg-badge"></span>
+        <span class="text-white fw-bold">QuickBite 100% Pure Vegetarian Smart Canteen</span>
+      </div>
+      <p class="small text-muted mb-0">Frontend Demo Experience – Orders & Cart stored in browser LocalStorage</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Script -->
+  <script src="../assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const session = getSession();
+      if (session) {
+        document.getElementById("profName").value = session.name || "Rahul Sharma";
+        document.getElementById("profEmail").value = session.email || "rahul.sharma@college.edu";
+        document.getElementById("profPhone").value = session.phone || "+91 98765 43210";
+        document.getElementById("profStudentId").value = session.studentId || "CS2023-042";
+        document.getElementById("profCollege").value = session.college || "Apex Institute of Tech";
+      }
+
+      const orders = getOrders();
+      document.getElementById("profTotalOrders").textContent = `${orders.length} Orders`;
+    });
+
+    function handleProfileUpdate(e) {
+      e.preventDefault();
+      const name = document.getElementById("profName").value.trim();
+      const email = document.getElementById("profEmail").value.trim();
+      const phone = document.getElementById("profPhone").value.trim();
+      const studentId = document.getElementById("profStudentId").value.trim();
+      const college = document.getElementById("profCollege").value.trim();
+
+      const session = getSession();
+      session.name = name;
+      session.email = email;
+      session.phone = phone;
+      session.studentId = studentId;
+      session.college = college;
+      setSession(session);
+
+      // Update on-screen username classes
+      document.querySelectorAll(".session-user-name").forEach(el => el.textContent = name);
+      document.querySelectorAll(".session-user-email").forEach(el => el.textContent = email);
+
+      showToast("Profile information updated successfully!", "success");
+    }
+
+    function handlePasswordChange(e) {
+      e.preventDefault();
+      const oldPwd = document.getElementById("oldPassword").value;
+      const newPwd = document.getElementById("newPassword").value;
+      const confirmPwd = document.getElementById("confirmNewPassword").value;
+
+      if (newPwd.length < 6) {
+        showToast("New password must be at least 6 characters!", "warning");
+        return;
+      }
+      if (newPwd !== confirmPwd) {
+        showToast("New passwords do not match!", "danger");
+        return;
+      }
+
+      document.getElementById("oldPassword").value = "";
+      document.getElementById("newPassword").value = "";
+      document.getElementById("confirmNewPassword").value = "";
+      showToast("Password updated successfully in demo session!", "success");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders – QuickBite Smart Canteen Pre-Ordering</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Demo Switcher Announcement Bar -->
+  <div class="demo-top-bar d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark"><i class="bi bi-person-badge me-1"></i> User Panel</span>
+      <span class="d-none d-md-inline">Live tracking of your cafeteria tokens & pickup schedules:</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button onclick="demoLoginAs('admin')" class="badge bg-dark border-0 badge-link py-1 px-2">
+        <i class="bi bi-shield-lock-fill me-1"></i> Admin
+      </button>
+      <button onclick="demoLoginAs('staff')" class="badge bg-success border-0 badge-link py-1 px-2">
+        <i class="bi bi-clipboard2-check-fill me-1"></i> Staff
+      </button>
+      <button onclick="logoutUser()" class="badge bg-danger border-0 badge-link py-1 px-2">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- User Navigation Bar -->
+  <nav class="navbar navbar-expand-lg qb-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand qb-brand" href="dashboard.html">
+        <div class="qb-brand-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <span>Quick<span class="highlight">Bite</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3 order-lg-last">
+        <span class="veg-pill d-none d-sm-inline-flex">
+          <span class="veg-badge"></span> 100% Pure Veg
+        </span>
+
+        <a href="cart.html" class="cart-icon-btn" title="View Cart">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge cart-badge-count" style="display:none;">0</span>
+        </a>
+
+        <!-- Profile Dropdown -->
+        <div class="dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill py-1 px-2" type="button" data-bs-toggle="dropdown">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <span class="d-none d-md-inline fw-semibold small session-user-name">Rahul Sharma</span>
+            <i class="bi bi-chevron-down small text-muted"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+            <li class="px-3 py-2 border-bottom">
+              <div class="fw-bold session-user-name">Rahul Sharma</div>
+              <div class="small text-muted session-user-email">rahul.sharma@college.edu</div>
+            </li>
+            <li><a class="dropdown-item py-2" href="profile.html"><i class="bi bi-person text-primary me-2"></i> My Profile</a></li>
+            <li><a class="dropdown-item py-2" href="my-orders.html"><i class="bi bi-receipt text-warning me-2"></i> My Orders</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</button></li>
+          </ul>
+        </div>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#userNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="userNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Canteen Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+          <li class="nav-item"><a class="nav-link active" href="my-orders.html">My Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="py-4 bg-white border-bottom">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <h2 class="fw-bold mb-0">My Canteen Orders</h2>
+        <p class="text-muted small mb-0">Track kitchen status, token numbers, and order receipts</p>
+      </div>
+      <div>
+        <a href="menu.html" class="btn btn-qb-primary btn-sm">
+          <i class="bi bi-plus-lg me-1"></i> New Pre-Order
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Orders Content -->
+  <main class="py-5">
+    <div class="container">
+      
+      <!-- Filter Tabs -->
+      <div class="d-flex gap-2 mb-4 overflow-auto pb-1">
+        <button class="btn btn-sm btn-dark rounded-pill order-tab-btn active" data-filter="all" onclick="filterUserOrders('all')">All Orders</button>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill order-tab-btn" data-filter="active" onclick="filterUserOrders('active')">Active / In-Kitchen</button>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill order-tab-btn" data-filter="completed" onclick="filterUserOrders('completed')">Completed</button>
+      </div>
+
+      <!-- Orders Container -->
+      <div class="row g-4" id="userOrdersContainer">
+        <!-- Rendered via JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="noUserOrders" class="text-center py-5" style="display: none;">
+        <div class="stat-icon warning mx-auto mb-3" style="width: 70px; height: 70px; font-size: 2rem; border-radius: 50%;">
+          <i class="bi bi-receipt"></i>
+        </div>
+        <h4 class="fw-bold">No orders found</h4>
+        <p class="text-muted small mb-3">You don't have any orders matching this filter.</p>
+        <a href="menu.html" class="btn btn-qb-primary btn-sm">Explore Menu</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Order Details Modal -->
+  <div class="modal fade" id="userOrderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="modalOrderTitle">Order Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalOrderBody">
+          <!-- Injected via JS -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-outline-primary btn-sm" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i> Print
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Footer -->
+  <footer class="qb-footer">
+    <div class="container text-center">
+      <div class="d-flex justify-content-center align-items-center gap-2 mb-3">
+        <span class="veg-badge"></span>
+        <span class="text-white fw-bold">QuickBite 100% Pure Vegetarian Smart Canteen</span>
+      </div>
+      <p class="small text-muted mb-2">Frontend Demo Experience – Orders & Cart stored in browser LocalStorage</p>
+      <div class="d-flex justify-content-center gap-3 small">
+        <a href="dashboard.html">Dashboard</a>
+        <span class="text-muted">•</span>
+        <a href="menu.html">Menu</a>
+        <span class="text-muted">•</span>
+        <a href="cart.html">Cart</a>
+        <span class="text-muted">•</span>
+        <a href="my-orders.html">My Orders</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Script -->
+  <script src="../assets/js/script.js"></script>
+  <script>
+    let currentFilter = "all";
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case "Pending": return "badge-status-pending";
+        case "Accepted": return "badge-status-accepted";
+        case "Preparing": return "badge-status-preparing";
+        case "Ready for Pickup": return "badge-status-ready";
+        case "Completed": return "badge-status-completed";
+        case "Cancelled": return "badge-status-cancelled";
+        default: return "badge-status-pending";
+      }
+    }
+
+    function getStepProgressWidth(status) {
+      switch (status) {
+        case "Pending": return "10%";
+        case "Accepted": return "35%";
+        case "Preparing": return "65%";
+        case "Ready for Pickup": return "100%";
+        case "Completed": return "100%";
+        default: return "0%";
+      }
+    }
+
+    function filterUserOrders(filterType) {
+      currentFilter = filterType;
+      const buttons = document.querySelectorAll(".order-tab-btn");
+      buttons.forEach(b => {
+        if (b.dataset.filter === filterType) {
+          b.className = "btn btn-sm btn-dark rounded-pill order-tab-btn active";
+        } else {
+          b.className = "btn btn-sm btn-outline-secondary rounded-pill order-tab-btn";
+        }
+      });
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const orders = getOrders();
+      const container = document.getElementById("userOrdersContainer");
+      const noOrders = document.getElementById("noUserOrders");
+
+      let filtered = orders;
+      if (currentFilter === "active") {
+        filtered = orders.filter(o => o.status !== "Completed" && o.status !== "Cancelled");
+      } else if (currentFilter === "completed") {
+        filtered = orders.filter(o => o.status === "Completed" || o.status === "Cancelled");
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        noOrders.style.display = "block";
+        return;
+      }
+
+      noOrders.style.display = "none";
+      container.innerHTML = filtered.map(order => {
+        const isActive = order.status !== "Completed" && order.status !== "Cancelled";
+        const isReady = order.status === "Ready for Pickup";
+
+        return `
+          <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden ${isReady ? 'border-start border-5 border-success' : ''}">
+              <div class="card-header bg-white p-3 p-md-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge bg-dark fs-6">${order.orderId}</span>
+                  <span class="badge bg-warning text-dark fw-bold fs-6">Token: ${order.token}</span>
+                  <span class="badge-status ${getStatusBadgeClass(order.status)}">
+                    ${isActive ? '<span class="pulse-dot"></span>' : ''} ${order.status}
+                  </span>
+                </div>
+                <div class="text-muted small">
+                  Ordered: ${new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </div>
+              </div>
+
+              <div class="card-body p-3 p-md-4">
+                
+                ${isActive ? `
+                  <!-- Visual Progress Steps -->
+                  <div class="px-2 px-md-4 mb-4">
+                    <div class="track-step-wrap">
+                      <div class="track-step-progress" style="width: ${getStepProgressWidth(order.status)};"></div>
+
+                      <div class="track-step ${['Pending', 'Accepted', 'Preparing', 'Ready for Pickup', 'Completed'].indexOf(order.status) >= 0 ? 'done' : ''}">
+                        <div class="track-step-circle"><i class="bi bi-clock"></i></div>
+                        <span class="track-step-title">Order Placed</span>
+                      </div>
+
+                      <div class="track-step ${['Accepted', 'Preparing', 'Ready for Pickup', 'Completed'].indexOf(order.status) >= 0 ? 'done' : ''}">
+                        <div class="track-step-circle"><i class="bi bi-check-lg"></i></div>
+                        <span class="track-step-title">Accepted</span>
+                      </div>
+
+                      <div class="track-step ${['Preparing', 'Ready for Pickup', 'Completed'].indexOf(order.status) >= 0 ? 'active' : ''}">
+                        <div class="track-step-circle"><i class="bi bi-fire"></i></div>
+                        <span class="track-step-title">Preparing</span>
+                      </div>
+
+                      <div class="track-step ${order.status === 'Ready for Pickup' ? 'active' : (order.status === 'Completed' ? 'done' : '')}">
+                        <div class="track-step-circle"><i class="bi bi-bell"></i></div>
+                        <span class="track-step-title">Ready</span>
+                      </div>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- Items Row -->
+                <div class="row align-items-center g-3">
+                  <div class="col-md-7">
+                    <div class="d-flex flex-column gap-1">
+                      ${order.items.map(item => `
+                        <div class="d-flex align-items-center gap-2 small">
+                          <span class="veg-badge" style="width: 14px; height: 14px;"></span>
+                          <strong class="text-dark">${item.quantity}×</strong>
+                          <span>${item.name}</span>
+                          <span class="text-muted ms-auto">₹${item.price * item.quantity}</span>
+                        </div>
+                      `).join("")}
+                    </div>
+
+                    ${order.specialNotes && order.specialNotes !== "None" ? `
+                      <div class="mt-2 small text-muted bg-light p-2 rounded">
+                        <strong>Note:</strong> ${order.specialNotes}
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <div class="col-md-5 border-start-md ps-md-4">
+                    <div class="d-flex justify-content-between mb-1 small text-muted">
+                      <span>Pickup Slot:</span>
+                      <strong class="text-primary">${order.pickupSlot}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 small text-muted">
+                      <span>Payment:</span>
+                      <span>${order.paymentMethod}</span>
+                    </div>
+                    <div class="d-flex justify-content-between pt-2 border-top align-items-baseline mb-3">
+                      <span class="fw-bold">Total:</span>
+                      <span class="fs-4 fw-800 text-dark">₹${order.total.toFixed(2)}</span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-sm btn-outline-secondary w-100" onclick="viewOrderModal('${order.orderId}')">
+                        <i class="bi bi-eye me-1"></i> Details
+                      </button>
+
+                      ${order.status === 'Pending' ? `
+                        <button class="btn btn-sm btn-outline-danger" onclick="cancelUserOrder('${order.orderId}')">
+                          Cancel
+                        </button>
+                      ` : ''}
+
+                      ${order.status === 'Completed' ? `
+                        <button class="btn btn-sm btn-qb-soft w-100" onclick="reorderItems('${order.orderId}')">
+                          <i class="bi bi-arrow-repeat me-1"></i> Reorder
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function viewOrderModal(orderId) {
+      const order = getOrderById(orderId);
+      if (!order) return;
+
+      document.getElementById("modalOrderTitle").textContent = `Order ${order.orderId} (Token: ${order.token})`;
+      document.getElementById("modalOrderBody").innerHTML = `
+        <div class="mb-3 text-center p-3 bg-light rounded-3">
+          <div class="badge-status ${getStatusBadgeClass(order.status)} mb-2">${order.status}</div>
+          <div class="fs-2 fw-800 text-primary">${order.token}</div>
+          <div class="small text-muted">Pickup Window: <strong>${order.pickupSlot}</strong></div>
+        </div>
+
+        <h6 class="fw-bold mb-2">Ordered Dishes</h6>
+        <div class="d-flex flex-column gap-2 mb-3">
+          ${order.items.map(item => `
+            <div class="d-flex justify-content-between align-items-center small py-1 border-bottom">
+              <div class="d-flex align-items-center gap-2">
+                <span class="veg-badge"></span>
+                <span>${item.name} × ${item.quantity}</span>
+              </div>
+              <span class="fw-bold">₹${item.price * item.quantity}</span>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="pt-2 border-top">
+          <div class="d-flex justify-content-between small text-muted mb-1">
+            <span>Subtotal:</span>
+            <span>₹${order.subtotal.toFixed(2)}</span>
+          </div>
+          <div class="d-flex justify-content-between small text-muted mb-1">
+            <span>GST (5%):</span>
+            <span>₹${order.tax.toFixed(2)}</span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-5 text-dark pt-1 border-top">
+            <span>Grand Total:</span>
+            <span class="text-primary">₹${order.total.toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+
+      const modal = new bootstrap.Modal(document.getElementById("userOrderModal"));
+      modal.show();
+    }
+
+    function cancelUserOrder(orderId) {
+      if (confirm(`Are you sure you want to cancel order ${orderId}?`)) {
+        updateOrderStatus(orderId, "Cancelled");
+        renderOrders();
+      }
+    }
+
+    function reorderItems(orderId) {
+      const order = getOrderById(orderId);
+      if (order) {
+        order.items.forEach(item => {
+          addToCart(item.id, item.quantity, false);
+        });
+        showToast("Items added back to cart!", "success");
+        setTimeout(() => {
+          window.location.href = "cart.html";
+        }, 500);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderOrders();
+    });
+  </script>
+</body>
+</html>

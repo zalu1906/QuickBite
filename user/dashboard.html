@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard – QuickBite Smart Canteen</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Demo Switcher Announcement Bar -->
+  <div class="demo-top-bar d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark"><i class="bi bi-person-badge me-1"></i> User Panel Active</span>
+      <span class="d-none d-md-inline">Currently signed in as Diner / Student</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <span class="text-white-50 small me-1">Switch View:</span>
+      <button onclick="demoLoginAs('admin')" class="badge bg-dark border-0 badge-link py-1 px-2">
+        <i class="bi bi-shield-lock-fill me-1"></i> Admin
+      </button>
+      <button onclick="demoLoginAs('staff')" class="badge bg-success border-0 badge-link py-1 px-2">
+        <i class="bi bi-clipboard2-check-fill me-1"></i> Staff
+      </button>
+      <button onclick="logoutUser()" class="badge bg-danger border-0 badge-link py-1 px-2">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- User Navigation Bar -->
+  <nav class="navbar navbar-expand-lg qb-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand qb-brand" href="dashboard.html">
+        <div class="qb-brand-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <span>Quick<span class="highlight">Bite</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3 order-lg-last">
+        <span class="veg-pill d-none d-sm-inline-flex">
+          <span class="veg-badge"></span> 100% Pure Veg
+        </span>
+
+        <a href="cart.html" class="cart-icon-btn" title="View Cart">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge cart-badge-count" style="display:none;">0</span>
+        </a>
+
+        <!-- User Profile Dropdown -->
+        <div class="dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill py-1 px-2" type="button" data-bs-toggle="dropdown">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <span class="d-none d-md-inline fw-semibold small session-user-name">Rahul Sharma</span>
+            <i class="bi bi-chevron-down small text-muted"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+            <li class="px-3 py-2 border-bottom">
+              <div class="fw-bold session-user-name">Rahul Sharma</div>
+              <div class="small text-muted session-user-email">rahul.sharma@college.edu</div>
+            </li>
+            <li><a class="dropdown-item py-2" href="profile.html"><i class="bi bi-person text-primary me-2"></i> My Profile</a></li>
+            <li><a class="dropdown-item py-2" href="my-orders.html"><i class="bi bi-receipt text-warning me-2"></i> My Orders</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item py-2 text-danger" onclick="logoutUser()"><i class="bi bi-box-arrow-right me-2"></i> Sign Out</button></li>
+          </ul>
+        </div>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#userNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="userNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Canteen Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+          <li class="nav-item"><a class="nav-link" href="my-orders.html">My Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Main Body -->
+  <main class="py-4">
+    <div class="container">
+      
+      <!-- Welcome Hero Banner -->
+      <div class="card border-0 rounded-4 overflow-hidden shadow-sm mb-4" style="background: linear-gradient(135deg, #FFF8F0 0%, #FFE8D6 100%);">
+        <div class="card-body p-4 p-md-5">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="badge bg-white text-primary border shadow-sm px-3 py-1 mb-2">
+                <i class="bi bi-sun-fill text-warning me-1"></i> Lunch Time Pre-Orders Open
+              </span>
+              <h2 class="fw-bold mb-2">Welcome, <span class="session-user-name text-primary">Rahul Sharma</span>!</h2>
+              <p class="text-muted mb-4" style="max-width: 580px;">
+                Ready for lunch? Pre-order your favorite pure vegetarian meals now, skip the counter lines, and pick up your hot food during your recess slot.
+              </p>
+              
+              <!-- Quick Search Bar -->
+              <form action="menu.html" method="GET" class="d-flex gap-2" style="max-width: 500px;">
+                <div class="input-group">
+                  <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                  <input type="text" name="q" class="form-control border-start-0 py-2" placeholder="Search burger, dosa, thali, cold coffee...">
+                  <button type="submit" class="btn btn-qb-primary px-4">Search</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="col-lg-4 text-center d-none d-lg-block">
+              <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=450&auto=format&fit=crop&q=80" alt="QuickBite Specials" class="img-fluid rounded-4 shadow" style="max-height: 200px; object-fit: cover;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Shortcuts -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <a href="menu.html" class="card border-0 shadow-sm p-3 text-center text-decoration-none hover-shadow transition h-100">
+            <div class="stat-icon primary mx-auto mb-2">
+              <i class="bi bi-book-half"></i>
+            </div>
+            <h6 class="fw-bold mb-1 text-dark">Explore Menu</h6>
+            <small class="text-muted">16+ Pure Veg Items</small>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="cart.html" class="card border-0 shadow-sm p-3 text-center text-decoration-none hover-shadow transition h-100">
+            <div class="stat-icon warning mx-auto mb-2">
+              <i class="bi bi-bag-check-fill"></i>
+            </div>
+            <h6 class="fw-bold mb-1 text-dark">My Cart</h6>
+            <small class="text-muted"><span class="cart-badge-count">0</span> Items ready</small>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="my-orders.html" class="card border-0 shadow-sm p-3 text-center text-decoration-none hover-shadow transition h-100">
+            <div class="stat-icon info mx-auto mb-2">
+              <i class="bi bi-receipt-cutoff"></i>
+            </div>
+            <h6 class="fw-bold mb-1 text-dark">Order History</h6>
+            <small class="text-muted">Track & Reorder</small>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="profile.html" class="card border-0 shadow-sm p-3 text-center text-decoration-none hover-shadow transition h-100">
+            <div class="stat-icon success mx-auto mb-2">
+              <i class="bi bi-person-gear"></i>
+            </div>
+            <h6 class="fw-bold mb-1 text-dark">My Profile</h6>
+            <small class="text-muted">Settings & Info</small>
+          </a>
+        </div>
+      </div>
+
+      <!-- Active Orders Status Notification Banner (if any) -->
+      <div id="activeOrderAlert" class="mb-4" style="display: none;">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+
+      <!-- Food Categories Filter / Carousel -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">Browse Categories</h4>
+        <a href="menu.html" class="text-primary fw-semibold small text-decoration-none">
+          View All <i class="bi bi-chevron-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-3 mb-5" id="categoriesGrid">
+        <!-- Injected via JavaScript from getCategories() -->
+      </div>
+
+      <!-- Popular & Chef Recommended Dishes -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-0">Today's Campus Favorites</h4>
+          <p class="text-muted small mb-0">Top picked pure vegetarian dishes among students and staff</p>
+        </div>
+        <a href="menu.html" class="btn btn-sm btn-qb-outline">Full Menu</a>
+      </div>
+
+      <div class="row g-4" id="dashboardFoodGrid">
+        <!-- Injected via JS from getFoods() -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- User Footer -->
+  <footer class="qb-footer">
+    <div class="container text-center">
+      <div class="d-flex justify-content-center align-items-center gap-2 mb-3">
+        <span class="veg-badge"></span>
+        <span class="text-white fw-bold">QuickBite 100% Pure Vegetarian Smart Canteen</span>
+      </div>
+      <p class="small text-muted mb-2">Frontend Demo Experience – Orders & Cart stored in browser LocalStorage</p>
+      <div class="d-flex justify-content-center gap-3 small">
+        <a href="menu.html">Menu</a>
+        <span class="text-muted">•</span>
+        <a href="cart.html">Cart</a>
+        <span class="text-muted">•</span>
+        <a href="my-orders.html">My Orders</a>
+        <span class="text-muted">•</span>
+        <a href="profile.html">Profile</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Script -->
+  <script src="../assets/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Render Categories
+      const categories = getCategories();
+      const catContainer = document.getElementById("categoriesGrid");
+      if (catContainer) {
+        catContainer.innerHTML = categories.map(cat => `
+          <div class="col-6 col-md-4 col-lg-2">
+            <a href="menu.html?category=${encodeURIComponent(cat.name)}" class="card text-center p-3 h-100 border text-decoration-none hover-shadow transition">
+              <div class="stat-icon primary mx-auto mb-2">
+                <i class="bi ${cat.icon || 'bi-tag-fill'}"></i>
+              </div>
+              <h6 class="fw-bold text-dark mb-1 small">${cat.name}</h6>
+              <small class="text-muted" style="font-size: 0.75rem;">Explore &rarr;</small>
+            </a>
+          </div>
+        `).join("");
+      }
+
+      // 2. Render Featured Dishes
+      const foods = getFoods();
+      const foodContainer = document.getElementById("dashboardFoodGrid");
+      if (foodContainer) {
+        const featured = foods.slice(0, 6);
+        foodContainer.innerHTML = featured.map(item => `
+          <div class="col-md-6 col-lg-4">
+            <div class="food-card">
+              <div class="food-img-wrapper">
+                <img src="${item.image}" alt="${item.name}" loading="lazy">
+                <div class="food-card-badge">
+                  <span class="badge bg-warning text-dark">${item.badge || 'Popular'}</span>
+                </div>
+                <div class="food-card-veg">
+                  <span class="veg-badge" title="100% Pure Vegetarian"></span>
+                </div>
+                ${!item.available ? `<div class="sold-out-overlay"><span class="sold-out-banner">Sold Out</span></div>` : ''}
+              </div>
+              <div class="food-card-body">
+                <span class="food-category">${item.category}</span>
+                <h5 class="food-title">${item.name}</h5>
+                <p class="food-desc">${item.description}</p>
+                <div class="food-meta">
+                  <span><i class="bi bi-star-fill text-warning"></i> ${item.rating}</span>
+                  <span><i class="bi bi-clock"></i> ${item.prepTime}</span>
+                  <span><i class="bi bi-fire text-danger"></i> ${item.calories}</span>
+                </div>
+                <div class="food-card-footer">
+                  <div class="food-price">₹${item.price}</div>
+                  <div class="d-flex gap-2">
+                    <a href="food-details.html?id=${item.id}" class="btn btn-sm btn-outline-secondary">
+                      Details
+                    </a>
+                    <button class="btn btn-sm btn-qb-primary" onclick="addToCart('${item.id}', 1)" ${!item.available ? 'disabled' : ''}>
+                      <i class="bi bi-plus-lg"></i> Add
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // 3. Check for Active Orders to Display Live Status Banner
+      const orders = getOrders();
+      const activeOrder = orders.find(o => o.status !== "Completed" && o.status !== "Cancelled");
+      const alertContainer = document.getElementById("activeOrderAlert");
+      if (activeOrder && alertContainer) {
+        alertContainer.style.display = "block";
+        alertContainer.innerHTML = `
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden border-start border-5 ${activeOrder.status === 'Ready for Pickup' ? 'border-success bg-white' : 'border-primary bg-white'}">
+            <div class="card-body p-3 p-md-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon ${activeOrder.status === 'Ready for Pickup' ? 'success' : 'primary'} fs-3">
+                  <i class="bi ${activeOrder.status === 'Ready for Pickup' ? 'bi-bell-fill' : 'bi-hourglass-split'}"></i>
+                </div>
+                <div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-dark">${activeOrder.orderId}</span>
+                    <span class="badge bg-warning text-dark fw-bold">Token: ${activeOrder.token}</span>
+                    <span class="badge ${activeOrder.status === 'Ready for Pickup' ? 'bg-success' : 'bg-primary'}">${activeOrder.status}</span>
+                  </div>
+                  <h6 class="fw-bold mb-0 mt-1">
+                    ${activeOrder.status === 'Ready for Pickup' ? '🎉 Your order is ready at the counter! Bring your token.' : 'Your food is being prepared in the kitchen.'}
+                  </h6>
+                  <small class="text-muted">Pickup Window: <strong>${activeOrder.pickupSlot}</strong></small>
+                </div>
+              </div>
+              <div>
+                <a href="my-orders.html" class="btn btn-sm btn-qb-outline">
+                  Track Live Order &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
