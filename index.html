@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickBite – Smart Canteen Pre-Ordering System (100% Pure Vegetarian)</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Demo Switcher Announcement Bar -->
+  <div class="demo-top-bar d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark"><i class="bi bi-stars me-1"></i> Interactive Demo</span>
+      <span class="d-none d-md-inline">Explore all 3 independent roles:</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button onclick="demoLoginAs('user')" class="badge bg-primary border-0 badge-link py-1 px-2">
+        <i class="bi bi-person-fill me-1"></i> User Panel
+      </button>
+      <button onclick="demoLoginAs('admin')" class="badge bg-dark border-0 badge-link py-1 px-2">
+        <i class="bi bi-shield-lock-fill me-1"></i> Admin Panel
+      </button>
+      <button onclick="demoLoginAs('staff')" class="badge bg-success border-0 badge-link py-1 px-2">
+        <i class="bi bi-clipboard2-check-fill me-1"></i> Staff Panel
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Public Navigation -->
+  <nav class="navbar navbar-expand-lg qb-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand qb-brand" href="index.html">
+        <div class="qb-brand-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <span>Quick<span class="highlight">Bite</span></span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <span class="veg-pill d-none d-sm-inline-flex">
+          <span class="veg-badge"></span> 100% Pure Veg
+        </span>
+
+        <a href="user/cart.html" class="cart-icon-btn ms-2" title="View Cart">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge cart-badge-count" style="display:none;">0</span>
+        </a>
+
+        <a href="login.html" class="btn btn-qb-outline d-none d-sm-inline-flex btn-sm ms-2">
+          <i class="bi bi-box-arrow-in-right"></i> Login
+        </a>
+        <a href="register.html" class="btn btn-qb-primary btn-sm ms-1">
+          <i class="bi bi-person-plus-fill"></i> Sign Up
+        </a>
+
+        <button class="navbar-toggler border-0 ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="publicNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="user/menu.html">Full Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#panel-showcase">System Panels</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Quick Portals
+            </a>
+            <ul class="dropdown-menu shadow border-0">
+              <li><a class="dropdown-item py-2" href="user/dashboard.html"><i class="bi bi-person text-primary me-2"></i> User Dashboard</a></li>
+              <li><a class="dropdown-item py-2" href="admin/dashboard.html"><i class="bi bi-shield-check text-dark me-2"></i> Admin Dashboard</a></li>
+              <li><a class="dropdown-item py-2" href="staff/dashboard.html"><i class="bi bi-cup-hot text-success me-2"></i> Staff Kitchen Panel</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-tag">
+            <span class="veg-badge"></span> Pure Vegetarian Canteen Pre-Ordering
+          </div>
+          <h1 class="hero-title">
+            Skip the Lunch Rush. <br>
+            <span>Pre-Order & Pick Up</span> in Minutes!
+          </h1>
+          <p class="hero-lead">
+            QuickBite lets college students and staff order freshly cooked vegetarian meals, pick their exact lunch break time slot, and collect without waiting in queue.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="user/menu.html" class="btn btn-qb-primary btn-lg">
+              <i class="bi bi-fire"></i> Order Food Now
+            </a>
+            <a href="login.html" class="btn btn-qb-outline btn-lg">
+              <i class="bi bi-play-circle-fill"></i> Test Demo Logins
+            </a>
+          </div>
+
+          <div class="d-flex align-items-center gap-4 pt-3 border-top">
+            <div>
+              <h4 class="mb-0 fw-bold text-dark">0 Mins</h4>
+              <small class="text-muted">Queue Waiting</small>
+            </div>
+            <div class="vr"></div>
+            <div>
+              <h4 class="mb-0 fw-bold text-success">100%</h4>
+              <small class="text-muted">Pure Veg Dishes</small>
+            </div>
+            <div class="vr"></div>
+            <div>
+              <h4 class="mb-0 fw-bold text-dark">15+</h4>
+              <small class="text-muted">Fresh Daily Specials</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="hero-img-box">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&auto=format&fit=crop&q=80" alt="Delicious Veg Burger" class="img-fluid">
+            
+            <div class="hero-floating-badge">
+              <div class="stat-icon success">
+                <i class="bi bi-clock-history"></i>
+              </div>
+              <div>
+                <h6 class="mb-0 fw-bold">Live Canteen Queue</h6>
+                <small class="text-success fw-bold"><i class="bi bi-dot"></i> Pre-Orders Open Now</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Highlights -->
+  <section class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+        <div>
+          <span class="text-primary fw-bold text-uppercase small letter-spacing">Handcrafted Flavors</span>
+          <h2 class="fw-bold mb-0">Browse by Categories</h2>
+        </div>
+        <a href="user/menu.html" class="text-primary fw-bold text-decoration-none">
+          Explore All Items <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-6">
+        <div class="col">
+          <a href="user/menu.html?category=Burgers+%26+Sandwiches" class="card text-center p-3 h-100 border text-decoration-none hover-shadow transition">
+            <div class="stat-icon primary mx-auto mb-2">
+              <i class="bi bi-layers-fill"></i>
+            </div>
+            <h6 class="fw-bold text-dark mb-1 small">Burgers & Wraps</h6>
+            <small class="text-muted">From ₹85</small>
+          </a>
+        </div>
+        <div class="col">
+          <a href="user/menu.html?category=South+Indian" class="card text-center p-3 h-100 border text-decoration-none hover-shadow transition">
+            <div class="stat-icon success mx-auto mb-2">
+              <i class="bi bi-circle-square"></i>
+            </div>
+            <h6 class="fw-bold text-dark mb-1 small">South Indian</h6>
+            <small class="text-muted">From ₹60</small>
+          </a>
+        </div>
+        <div class="col">
+          <a href="user/menu.html?category=North+Indian+%26+Thali" class="card text-center p-3 h-100 border text-decoration-none hover-shadow transition">
+            <div class="stat-icon warning mx-auto mb-2">
+              <i class="bi bi-egg-fried"></i>
+            </div>
+            <h6 class="fw-bold text-dark mb-1 small">Thalis & Biryani</h6>
+            <small class="text-muted">From ₹140</small>
+          </a>
+        </div>
+        <div class="col">
+          <a href="user/menu.html?category=Street+Food+%26+Snacks" class="card text-center p-3 h-100 border text-decoration-none hover-shadow transition">
+            <div class="stat-icon danger mx-auto mb-2">
+              <i class="bi bi-fire"></i>
+            </div>
+            <h6 class="fw-bold text-dark mb-1 small">Snacks & Pav Bhaji</h6>
+            <small class="text-muted">From ₹40</small>
+          </a>
+        </div>
+        <div class="col">
+          <a href="user/menu.html?category=Beverages+%26+Desserts" class="card text-center p-3 h-100 border text-decoration-none hover-shadow transition">
+            <div class="stat-icon info mx-auto mb-2">
+              <i class="bi bi-cup-straw"></i>
+            </div>
+            <h6 class="fw-bold text-dark mb-1 small">Beverages & Shakes</h6>
+            <small class="text-muted">From ₹45</small>
+          </a>
+        </div>
+        <div class="col">
+          <a href="user/menu.html?category=Chinese" class="card text-center p-3 h-100 border text-decoration-none hover-shadow transition">
+            <div class="stat-icon primary mx-auto mb-2">
+              <i class="bi bi-yin-yang"></i>
+            </div>
+            <h6 class="fw-bold text-dark mb-1 small">Wok Noodles</h6>
+            <small class="text-muted">From ₹110</small>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Vegetarian Dishes -->
+  <section class="py-5" style="background-color: var(--qb-gray-50);">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <div class="veg-pill mb-2">
+          <span class="veg-badge"></span> 100% Green Dot Certified
+        </div>
+        <h2 class="fw-bold">Today's Most Ordered Delicacies</h2>
+        <p class="text-muted mx-auto" style="max-width: 580px;">Freshly cooked upon pickup slot. Prepared in a dedicated pure vegetarian kitchen with high hygiene standards.</p>
+      </div>
+
+      <div class="row g-4" id="popularDishesGrid">
+        <!-- Rendered via JavaScript from getFoods() -->
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="user/menu.html" class="btn btn-qb-primary px-4 py-2">
+          <i class="bi bi-grid-3x3-gap-fill me-1"></i> View Complete Canteen Menu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="py-5 bg-white" id="how-it-works">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="text-primary fw-bold text-uppercase small">Simple 4-Step Flow</span>
+        <h2 class="fw-bold">How QuickBite Works</h2>
+        <p class="text-muted">Order your lunch between lectures and pick it up right on time.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="bi bi-search"></i>
+            </div>
+            <h5 class="fw-bold">1. Select Dishes</h5>
+            <p class="text-muted small">Explore wholesome vegetarian meals, burgers, dosas, thalis, and coolers.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="bi bi-calendar-check"></i>
+            </div>
+            <h5 class="fw-bold">2. Choose Time Slot</h5>
+            <p class="text-muted small">Select your preferred 15-minute pickup window during recess or lunch break.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="bi bi-qr-code-scan"></i>
+            </div>
+            <h5 class="fw-bold">3. Get Order Token</h5>
+            <p class="text-muted small">Receive an instant digital order token (e.g. TK-12) and track real-time kitchen progress.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-box">
+            <div class="feature-icon">
+              <i class="bi bi-bag-check-fill"></i>
+            </div>
+            <h5 class="fw-bold">4. Quick Pickup</h5>
+            <p class="text-muted small">Show your token at the express pickup counter, pay via Cash/UPI, and enjoy!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Panels Showcase -->
+  <section class="py-5" id="panel-showcase" style="background-color: var(--qb-cream-alt);">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="badge bg-primary px-3 py-2 text-uppercase mb-2">3 Independent Layouts</span>
+        <h2 class="fw-bold">Complete Multi-Panel Experience</h2>
+        <p class="text-muted">Explore each customized panel designed for students, administrators, and kitchen staff.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- User Panel Card -->
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="p-4 bg-primary text-white">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="bi bi-person-circle fs-1"></i>
+                <span class="badge bg-white text-primary fw-bold">Customer Facing</span>
+              </div>
+              <h4 class="fw-bold text-white mb-1">User Panel</h4>
+              <p class="mb-0 text-white-50 small">For students, faculty, and campus diners</p>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <ul class="list-unstyled mb-4 small">
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Browse dishes with category & price filters</li>
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Interactive cart with quantity controls</li>
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Schedule pickup date and 15-min time slots</li>
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Live order status tracking & history</li>
+                <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Personal profile management</li>
+              </ul>
+              <div class="mt-auto">
+                <a href="user/dashboard.html" class="btn btn-qb-primary w-100">
+                  <i class="bi bi-arrow-up-right-circle me-1"></i> Open User Dashboard
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Panel Card -->
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="p-4 bg-dark text-white">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="bi bi-shield-shaded fs-1 text-warning"></i>
+                <span class="badge bg-warning text-dark fw-bold">Management</span>
+              </div>
+              <h4 class="fw-bold text-white mb-1">Admin Panel</h4>
+              <p class="mb-0 text-white-50 small">For canteen managers & supervisors</p>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <ul class="list-unstyled mb-4 small">
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Executive dashboard with Chart.js analytics</li>
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Add, edit, delete & toggle food items</li>
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Manage food categories</li>
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Comprehensive orders manager with print receipt</li>
+                <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i> User accounts & sales CSV exports</li>
+              </ul>
+              <div class="mt-auto">
+                <a href="admin/dashboard.html" class="btn btn-dark w-100 py-2 fw-semibold">
+                  <i class="bi bi-shield-lock-fill me-1"></i> Open Admin Dashboard
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Staff Panel Card -->
+        <div class="col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="p-4 bg-success text-white">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="bi bi-cup-hot-fill fs-1"></i>
+                <span class="badge bg-white text-success fw-bold">Kitchen Ops</span>
+              </div>
+              <h4 class="fw-bold text-white mb-1">Staff Panel</h4>
+              <p class="mb-0 text-white-50 small">For kitchen chefs & pickup counter team</p>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+              <ul class="list-unstyled mb-4 small">
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Fast kitchen order preparation queue</li>
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> One-click status progression (Accept -> Ready)</li>
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Pickup token verification desk (Verify & Handover)</li>
+                <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i> Instant stock quantity & Sold Out switches</li>
+                <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Optimized for high-speed kitchen tablets</li>
+              </ul>
+              <div class="mt-auto">
+                <a href="staff/dashboard.html" class="btn btn-success w-100 py-2 fw-semibold">
+                  <i class="bi bi-check2-circle me-1"></i> Open Staff Panel
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pure Vegetarian Guarantee Banner -->
+  <section class="py-5 bg-white border-top border-bottom">
+    <div class="container text-center">
+      <div class="d-inline-flex align-items-center gap-3 p-3 px-4 rounded-pill bg-light border">
+        <span class="veg-badge-lg"></span>
+        <div class="text-start">
+          <h6 class="mb-0 fw-bold text-success">Strict Pure Vegetarian Policy</h6>
+          <small class="text-muted">No meat, poultry, fish, seafood or non-vegetarian ingredients are ever handled in our canteen premises.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="qb-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand qb-brand text-white mb-3 d-inline-flex" href="index.html">
+            <div class="qb-brand-icon">
+              <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <span class="text-white">Quick<span class="highlight">Bite</span></span>
+          </a>
+          <p class="small text-muted mb-3">
+            QuickBite is a modern smart canteen pre-ordering platform built specifically for colleges and organizations. Skip the queues, customize pickup slots, and savor delicious 100% pure vegetarian cuisine.
+          </p>
+          <div class="d-flex gap-2">
+            <span class="badge bg-secondary">HTML5</span>
+            <span class="badge bg-secondary">CSS3</span>
+            <span class="badge bg-secondary">Bootstrap 5</span>
+            <span class="badge bg-secondary">Vanilla JS</span>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h5>User Panel</h5>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="user/dashboard.html">Dashboard</a></li>
+            <li><a href="user/menu.html">Browse Menu</a></li>
+            <li><a href="user/cart.html">View Cart</a></li>
+            <li><a href="user/my-orders.html">My Orders</a></li>
+            <li><a href="user/profile.html">My Profile</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <h5>Staff & Admin</h5>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="admin/dashboard.html">Admin Dashboard</a></li>
+            <li><a href="admin/manage-food.html">Manage Food Catalog</a></li>
+            <li><a href="admin/sales-reports.html">Sales Analytics</a></li>
+            <li><a href="staff/dashboard.html">Kitchen Staff Portal</a></li>
+            <li><a href="staff/preparation-queue.html">Order Prep Queue</a></li>
+            <li><a href="staff/ready-for-pickup.html">Pickup Token Desk</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Demo Information</h5>
+          <p class="small text-muted mb-2">
+            <i class="bi bi-info-circle me-1"></i> This is a frontend demo application using localStorage. No real financial transactions or server accounts are processed.
+          </p>
+          <button onclick="resetDemoData()" class="btn btn-sm btn-outline-warning mt-2">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Demo Data
+          </button>
+        </div>
+      </div>
+
+      <div class="qb-footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <p class="mb-0 text-muted">&copy; 2026 QuickBite Canteen Pre-Ordering System. 100% Pure Vegetarian.</p>
+        <p class="mb-0 text-muted">Designed with Bootstrap 5 & Vanilla JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Script -->
+  <script src="assets/js/script.js"></script>
+  <script>
+    // Render Popular Dishes onto Homepage
+    document.addEventListener("DOMContentLoaded", () => {
+      const foods = getFoods();
+      const grid = document.getElementById("popularDishesGrid");
+      if (grid) {
+        // Show 6 popular items
+        const popularItems = foods.slice(0, 6);
+        grid.innerHTML = popularItems.map(item => `
+          <div class="col-md-6 col-lg-4">
+            <div class="food-card">
+              <div class="food-img-wrapper">
+                <img src="${item.image}" alt="${item.name}" loading="lazy">
+                <div class="food-card-badge">
+                  <span class="badge bg-warning text-dark">${item.badge || 'Popular'}</span>
+                </div>
+                <div class="food-card-veg">
+                  <span class="veg-badge" title="100% Pure Vegetarian"></span>
+                </div>
+                ${!item.available ? `<div class="sold-out-overlay"><span class="sold-out-banner">Sold Out</span></div>` : ''}
+              </div>
+              <div class="food-card-body">
+                <span class="food-category">${item.category}</span>
+                <h5 class="food-title">${item.name}</h5>
+                <p class="food-desc">${item.description}</p>
+                <div class="food-meta">
+                  <span><i class="bi bi-star-fill text-warning"></i> ${item.rating}</span>
+                  <span><i class="bi bi-clock"></i> ${item.prepTime}</span>
+                  <span><i class="bi bi-fire text-danger"></i> ${item.calories}</span>
+                </div>
+                <div class="food-card-footer">
+                  <div class="food-price">₹${item.price}</div>
+                  <div class="d-flex gap-2">
+                    <a href="user/food-details.html?id=${item.id}" class="btn btn-sm btn-outline-secondary">
+                      Details
+                    </a>
+                    <button class="btn btn-sm btn-qb-primary" onclick="addToCart('${item.id}', 1)" ${!item.available ? 'disabled' : ''}>
+                      <i class="bi bi-plus-lg"></i> Add
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – QuickBite Smart Canteen Pre-Ordering</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Demo Switcher Announcement Bar -->
+  <div class="demo-top-bar d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark"><i class="bi bi-stars me-1"></i> Demo Access</span>
+      <span class="d-none d-md-inline">Click any quick role button below to sign in instantly:</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button onclick="demoLoginAs('user')" class="badge bg-primary border-0 badge-link py-1 px-2">
+        <i class="bi bi-person-fill me-1"></i> User
+      </button>
+      <button onclick="demoLoginAs('admin')" class="badge bg-dark border-0 badge-link py-1 px-2">
+        <i class="bi bi-shield-lock-fill me-1"></i> Admin
+      </button>
+      <button onclick="demoLoginAs('staff')" class="badge bg-success border-0 badge-link py-1 px-2">
+        <i class="bi bi-clipboard2-check-fill me-1"></i> Staff
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal Brand Header -->
+  <div class="py-3 bg-white border-bottom">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="navbar-brand qb-brand" href="index.html">
+        <div class="qb-brand-icon">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <span>Quick<span class="highlight">Bite</span></span>
+      </a>
+      <a href="index.html" class="text-muted small fw-semibold text-decoration-none">
+        <i class="bi bi-arrow-left me-1"></i> Back to Home
+      </a>
+    </div>
+  </div>
+
+  <!-- Authentication Wrapper -->
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="veg-pill mb-2">
+          <span class="veg-badge"></span> 100% Pure Veg Portal
+        </div>
+        <h3 class="fw-bold mb-1">Welcome Back!</h3>
+        <p class="text-muted small">Sign in to your QuickBite canteen account</p>
+      </div>
+
+      <div class="auth-body">
+        <!-- 1-Click Demo Access Box -->
+        <div class="demo-account-box mb-4">
+          <div class="d-flex align-items-center gap-2 mb-2 text-primary fw-bold small">
+            <i class="bi bi-lightning-fill"></i> Fast 1-Click Demo Login
+          </div>
+          <p class="text-muted small mb-3">Select a role to immediately explore its dedicated layout and functionality:</p>
+          <div class="row g-2">
+            <div class="col-4">
+              <button type="button" class="btn btn-sm btn-outline-primary w-100 fw-semibold py-2" onclick="fillAndLogin('user')">
+                <i class="bi bi-person d-block fs-5"></i> Student
+              </button>
+            </div>
+            <div class="col-4">
+              <button type="button" class="btn btn-sm btn-outline-dark w-100 fw-semibold py-2" onclick="fillAndLogin('admin')">
+                <i class="bi bi-shield-lock d-block fs-5"></i> Admin
+              </button>
+            </div>
+            <div class="col-4">
+              <button type="button" class="btn btn-sm btn-outline-success w-100 fw-semibold py-2" onclick="fillAndLogin('staff')">
+                <i class="bi bi-cup-hot d-block fs-5"></i> Staff
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="position-relative text-center my-3">
+          <hr class="text-muted">
+          <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 text-muted small">OR ENTER CREDENTIALS</span>
+        </div>
+
+        <!-- Custom Login Form -->
+        <form id="loginForm" novalidate onsubmit="handleCustomLogin(event)">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label fw-semibold small">College / Work Email Address</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+              <input type="email" class="form-control border-start-0" id="loginEmail" placeholder="e.g. rahul.sharma@college.edu" required>
+            </div>
+            <div class="invalid-feedback small" id="emailError">Please enter a valid email address.</div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <label for="loginPassword" class="form-label fw-semibold small">Password</label>
+              <a href="#" class="small text-primary text-decoration-none" onclick="handleForgotPassword(event)">Forgot Password?</a>
+            </div>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-key"></i></span>
+              <input type="password" class="form-control border-start-0 border-end-0" id="loginPassword" placeholder="••••••••" required>
+              <button class="btn btn-outline-secondary border-start-0" type="button" id="togglePasswordBtn" onclick="togglePasswordVisibility()">
+                <i class="bi bi-eye" id="passwordEyeIcon"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback small" id="passwordError">Password must be at least 6 characters.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="loginRole" class="form-label fw-semibold small">Target Panel / Role</label>
+            <select class="form-select" id="loginRole">
+              <option value="user" selected>Student / Diner (User Panel)</option>
+              <option value="admin">Canteen Manager (Admin Panel)</option>
+              <option value="staff">Kitchen Chef / Counter (Staff Panel)</option>
+            </select>
+          </div>
+
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+            <label class="form-check-label small text-muted" for="rememberMe">
+              Remember me on this browser
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-qb-primary w-100 py-2 fs-6">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Canteen
+          </button>
+        </form>
+
+        <div class="text-center mt-4">
+          <p class="small text-muted mb-0">
+            Don't have a canteen account? <a href="register.html" class="text-primary fw-bold text-decoration-none">Sign Up Here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Demo Modal -->
+  <div class="modal fade" id="forgotModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Reset Password (Demo)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted">In this frontend demo, enter your registered email to receive simulated password reset instructions:</p>
+          <input type="email" id="resetEmail" class="form-control mb-3" placeholder="name@college.edu">
+          <div class="alert alert-info py-2 small mb-0">
+            <i class="bi bi-info-circle me-1"></i> For demo testing, default passwords for all accounts are set to <code>demo123</code>.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-qb-primary btn-sm" onclick="sendResetLink()">Send Reset Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Script -->
+  <script src="assets/js/script.js"></script>
+  <script>
+    function togglePasswordVisibility() {
+      const pwd = document.getElementById("loginPassword");
+      const eye = document.getElementById("passwordEyeIcon");
+      if (pwd.type === "password") {
+        pwd.type = "text";
+        eye.classList.replace("bi-eye", "bi-eye-slash");
+      } else {
+        pwd.type = "password";
+        eye.classList.replace("bi-eye-slash", "bi-eye");
+      }
+    }
+
+    function fillAndLogin(role) {
+      if (role === "admin") {
+        document.getElementById("loginEmail").value = "admin.canteen@quickbite.com";
+        document.getElementById("loginPassword").value = "admin123";
+        document.getElementById("loginRole").value = "admin";
+      } else if (role === "staff") {
+        document.getElementById("loginEmail").value = "kitchen.lead@quickbite.com";
+        document.getElementById("loginPassword").value = "staff123";
+        document.getElementById("loginRole").value = "staff";
+      } else {
+        document.getElementById("loginEmail").value = "rahul.sharma@college.edu";
+        document.getElementById("loginPassword").value = "user123";
+        document.getElementById("loginRole").value = "user";
+      }
+      demoLoginAs(role);
+    }
+
+    function handleCustomLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const role = document.getElementById("loginRole").value;
+
+      let valid = true;
+      if (!email || !email.includes("@")) {
+        document.getElementById("loginEmail").classList.add("is-invalid");
+        valid = false;
+      } else {
+        document.getElementById("loginEmail").classList.remove("is-invalid");
+      }
+
+      if (!password || password.length < 4) {
+        document.getElementById("loginPassword").classList.add("is-invalid");
+        valid = false;
+      } else {
+        document.getElementById("loginPassword").classList.remove("is-invalid");
+      }
+
+      if (valid) {
+        demoLoginAs(role);
+      }
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById("forgotModal"));
+      modal.show();
+    }
+
+    function sendResetLink() {
+      const email = document.getElementById("resetEmail").value.trim();
+      if (!email) {
+        showToast("Please enter your email", "warning");
+        return;
+      }
+      bootstrap.Modal.getInstance(document.getElementById("forgotModal")).hide();
+      showToast(`Password reset simulation link sent to ${email}!`, "success");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" standalone="yes"?>
+<xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Table">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Id" type="xs:int" minOccurs="0" />
+              <xs:element name="full_name" type="xs:string" minOccurs="0" />
+              <xs:element name="email" type="xs:string" minOccurs="0" />
+              <xs:element name="mobile" type="xs:string" minOccurs="0" />
+              <xs:element name="studentId" type="xs:string" minOccurs="0" />
+              <xs:element name="collage" type="xs:string" minOccurs="0" />
+              <xs:element name="password" type="xs:string" minOccurs="0" />
+              <xs:element name="role" type="xs:string" minOccurs="0" />
+              <xs:element name="status" type="xs:string" minOccurs="0" />
+              <xs:element name="Cat_Id" type="xs:int" minOccurs="0" />
+              <xs:element name="Cat_Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Cat_Desc" type="xs:string" minOccurs="0" />
+              <xs:element name="Cat_Icon" type="xs:string" minOccurs="0" />
+              <xs:element name="Cat_Img" type="xs:string" minOccurs="0" />
+              <xs:element name="Food_Id" type="xs:int" minOccurs="0" />
+              <xs:element name="Cat_Id1" type="xs:int" minOccurs="0" />
+              <xs:element name="Food_Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Food_Desc" type="xs:string" minOccurs="0" />
+              <xs:element name="Food_Price" type="xs:int" minOccurs="0" />
+              <xs:element name="Food_Stock" type="xs:int" minOccurs="0" />
+              <xs:element name="Food_PrepTime" type="xs:string" minOccurs="0" />
+              <xs:element name="Food_Ingredients" type="xs:string" minOccurs="0" />
+              <xs:element name="Food_Badge" type="xs:string" minOccurs="0" />
+              <xs:element name="Food_Img" type="xs:string" minOccurs="0" />
+              <xs:element name="Food_Available" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
